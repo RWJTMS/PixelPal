@@ -18,9 +18,25 @@ def sleep():
     energy_label.config(text=f"Energy: {my_pet.energy}")
     print(f"Energy: {my_pet.energy}")
 
+def regen():
+    my_pet.regen()
+    health_label.config(text=f"Health: {my_pet.health}")
+    potion_label.config(text=f"Potion: {my_pet.potion}")
+
 def update_hunger():
     my_pet.dec_hunger()                     
     hunger_label.config(text=f"Hunger: {my_pet.hunger}")
+    health_label.config(text=f"Health: {my_pet.health}")
+
+    if my_pet.health ==0:
+        title.config(text="💀 GAME OVER 💀")
+        feed_button.config(state="disabled")
+        play_button.config(state="disabled")
+        sleep_button.config(state="disabled")
+        regen_button.config(state="disabled")
+    
+        
+        return
     window.after(2000, update_hunger)
 
 def update_energy():
@@ -33,20 +49,56 @@ def update_happiness():
     happiness_label.config(text=f"Happiness: {my_pet.happiness}")
     window.after(10000, update_happiness)
 
-    
+def update_potion():
+    my_pet.regen_potion()
+    potion_label.config(text=f"Potion: {my_pet.potion}")
+    window.after(30000,update_potion)
+
+
+
+def restart():
+    my_pet.health = 100
+    my_pet.hunger = 100
+    my_pet.energy = 100
+    my_pet.happiness = 100
+    my_pet.potion = 3
+
+    health_label.config(text=f"Health: {my_pet.health}")
+    hunger_label.config(text=f"Hunger: {my_pet.hunger}")
+    energy_label.config(text=f"Energy: {my_pet.energy}")
+    happiness_label.config(text=f"Happiness: {my_pet.happiness}")
+    potion_label.config(text=f"Potion: {my_pet.potion}")
+
+    title.config(text="🐣 PixelPal")
+
+    feed_button.config(state="normal")
+    play_button.config(state="normal")
+    regen_button.config(state="normal")
+    sleep_button.config(state="normal")
+
+    window.after(2000, update_hunger)
+        
 window = tk.Tk()
 window.title("PixelPal")
 
 my_pet = Pet()
-my_pet.hunger = 50
+my_pet.health = 2
+my_pet.hunger = 2
 my_pet.energy = 50
+my_pet.potion = 3
 my_pet.happiness = 50
 
 title = tk.Label(window, text="🐣 PixelPal")
 title.pack()
 
+health_label = tk.Label(window, text=f"Health: {my_pet.health}")
+health_label.pack()
+
 hunger_label = tk.Label(window, text=f"Hunger: {my_pet.hunger}")
 hunger_label.pack()
+
+potion_label = tk.Label(window, text=f"Potion: {my_pet.potion}")
+potion_label.pack()                                                                                                              
 
 energy_label = tk.Label(window, text=f"Energy: {my_pet.energy}" )
 energy_label.pack()
@@ -58,15 +110,22 @@ happiness_label.pack()
 feed_button = tk.Button(window, text="Feed", command=feed)
 feed_button.pack()
 
+regen_button = tk.Button(window, text="Regenerate", command=regen)
+regen_button.pack()
+
 play_button = tk.Button(window, text=" Play ",command=play)
 play_button.pack()
 
 sleep_button = tk.Button(window, text="Sleep",command=sleep)
 sleep_button.pack()
 
+restart_button = tk.Button(window, text="Restart", command=restart)
+restart_button.pack()
+
 window.after(2000, update_hunger)
 window.after(5000, update_energy)
 window.after(10000, update_happiness)
+window.after(30000,update_potion)
 
 window.mainloop()       
 
