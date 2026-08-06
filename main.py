@@ -1,3 +1,5 @@
+import json
+import os
 import tkinter as tk
 from pet import Pet
 
@@ -34,8 +36,6 @@ def update_hunger():
         play_button.config(state="disabled")
         sleep_button.config(state="disabled")
         regen_button.config(state="disabled")
-    
-        
         return
     window.after(2000, update_hunger)
 
@@ -77,7 +77,36 @@ def restart():
     sleep_button.config(state="normal")
 
     window.after(2000, update_hunger)
-        
+
+def save_game():
+    data = {
+        "health": my_pet.health,
+        "hunger": my_pet.hunger,
+        "energy": my_pet.energy,
+        "happiness": my_pet.happiness,
+        "potion": my_pet.potion,
+    }
+    with open("save.json","w") as file:
+        json.dump(data,file,indent=4)
+
+def load_game ():
+    if os.path.exists("save.json"):
+        with open("save.json","r") as file:
+            data = json.load(file)
+            my_pet.health = data["health"]
+            my_pet.hunger = data["hunger"]
+            my_pet.energy = data["energy"]
+            my_pet.happiness = data["happiness"]
+            my_pet.potion = data["potion"]
+
+            health_label.config(text=f"Health: {my_pet.health}")
+            hunger_label.config(text=f"Hunger: {my_pet.hunger}")
+            energy_label.config(text=f"Energy: {my_pet.energy}")
+            happiness_label.config(text=f"Happiness: {my_pet.happiness}")
+            potion_label.config(text=f"Potion: {my_pet.potion}")
+    else:
+        print("Save File Not Found!!!")
+
 window = tk.Tk()
 window.title("PixelPal")
 
@@ -121,6 +150,9 @@ sleep_button.pack()
 
 restart_button = tk.Button(window, text="Restart", command=restart)
 restart_button.pack()
+
+save_button = tk.Button(window,text=f"Save:", command=save_game)
+save_button.pack()
 
 window.after(2000, update_hunger)
 window.after(5000, update_energy)
