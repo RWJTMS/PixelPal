@@ -76,7 +76,6 @@ def restart():
     regen_button.config(state="normal")
     sleep_button.config(state="normal")
 
-    window.after(2000, update_hunger)
 
 def save_game():
     data = {
@@ -107,6 +106,53 @@ def load_game ():
     else:
         print("Save File Not Found!!!")
 
+def start_game():
+    print("Game Started")
+    continue_button.pack_forget()   
+    new_game_button.pack_forget()
+    window.after(2000, update_hunger)
+    window.after(5000, update_energy)
+    window.after(10000, update_happiness)
+    window.after(30000, update_potion)
+
+    health_label.pack()
+    hunger_label.pack()
+    potion_label.pack()
+    energy_label.pack()
+    happiness_label.pack()
+
+    feed_button.pack()
+    regen_button.pack()
+    play_button.pack()
+    sleep_button.pack()
+    restart_button.pack()
+    save_button.pack()
+
+def new_game():
+    restart()
+    start_game()
+
+def contiunue_game ():
+    load_game()
+    start_game()
+
+def hide_game():
+       
+    health_label.pack_forget()
+    hunger_label.pack_forget()
+    potion_label.pack_forget()
+    energy_label.pack_forget()
+    happiness_label.pack_forget()
+
+    feed_button.pack_forget()
+    regen_button.pack_forget()
+    play_button.pack_forget()
+    sleep_button.pack_forget()
+    restart_button.pack_forget()
+    save_button.pack_forget()
+
+
+
 window = tk.Tk()
 window.title("PixelPal")
 
@@ -135,7 +181,6 @@ energy_label.pack()
 happiness_label = tk.Label(window, text=f"Happiness: {my_pet.happiness}")
 happiness_label.pack()
 
-
 feed_button = tk.Button(window, text="Feed", command=feed)
 feed_button.pack()
 
@@ -151,13 +196,21 @@ sleep_button.pack()
 restart_button = tk.Button(window, text="Restart", command=restart)
 restart_button.pack()
 
-save_button = tk.Button(window,text=f"Save:", command=save_game)
+save_button = tk.Button(window, text=f"Save:", command=save_game)
 save_button.pack()
 
-window.after(2000, update_hunger)
-window.after(5000, update_energy)
-window.after(10000, update_happiness)
-window.after(30000,update_potion)
+continue_button = tk.Button(window, text=f"Continue",command=contiunue_game)
+continue_button.pack()
+
+new_game_button = tk.Button(window, text=f"New Game",command=new_game)
+new_game_button.pack()
+
+hide_game()
+
+# window.after(2000, update_hunger)
+# window.after(5000, update_energy)
+# window.after(10000, update_happiness)
+# window.after(30000,update_potion)
 
 window.mainloop()       
 
